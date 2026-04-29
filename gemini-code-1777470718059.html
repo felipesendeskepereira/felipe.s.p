@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental de Metas</title>
+    <style>
+        :root {
+            --primary: #3b5bdb;
+            --secondary: #82c91e;
+            --accent: #f08c00;
+            --bg: #f8f9fa;
+            --line: #ced4da;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .mindmap-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* Título Central */
+        .center-node {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-weight: bold;
+            z-index: 10;
+            box-shadow: 0 10px 20px rgba(59, 91, 219, 0.3);
+            border: 4px solid white;
+        }
+
+        /* Ramos */
+        .branch {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Posicionamento dos Ramos */
+        .branch.top { top: 0; }
+        .branch.bottom { bottom: 0; }
+        .branch.left { left: 50

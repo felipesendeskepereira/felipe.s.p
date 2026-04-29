@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Mental de Metas</title>
+    <style>
+        :root {
+            --primary: #3b5bdb;
+            --secondary: #82c91e;
+            --accent: #f08c00;
+            --bg: #f8f9fa;
+            --line: #ced4da;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .mindmap-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* Título Central */
+        .center-node {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-weight: bold;
+            z-index: 10;
+            box-shadow: 0 10px 20px rgba(59, 91, 219, 0.3);
+            border: 4px solid white;
+        }
+
+        /* Ramos */
+        .branch {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Posicionamento dos Ramos */
+        .branch.top { top: 0; }
+        .branch.bottom { bottom: 0; }
+        .branch.left { left: 50px; flex-direction: row-reverse; }
+        .branch.right { right: 50px; flex-direction: row; }
+
+        /* Estilo dos Nodes Principais */
+        .main-goal {
+            background: white;
+            border: 2px solid var(--primary);
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            min-width: 120px;
+            text-align: center;
+        }
+
+        /* Sub-metas */
+        .sub-goals {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sub-item {
+            background: #e7f5ff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            border-left: 4px solid var(--secondary);
+            transition: 0.3s;
+        }
+
+        .sub-item:hover {
+            transform: scale(1.05);
+            background: #d0ebff;
+        }
+
+        /* Responsividade Simples */
+        @media (max-width: 850px) {
+            .mindmap-container {
+                flex-direction: column;
+                gap: 40px;
+                padding: 20px;
+            }
+            .branch {
+                position: relative;
+                left: auto !important;
+                right: auto !important;
+                top: auto !important;
+                bottom: auto !important;
+                flex-direction: column !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mindmap-container">
+        
+        <div class="branch left">
+            <div class="main-goal" style="border-color: var(--secondary); color: var(--secondary);">TRABALHAR</div>
+            <div class="sub-goals">
+                <div class="sub-item">PENSAR</div>
+                <div class="sub-item">ÉTICA</div>
+            </div>
+        </div>
+
+        <div class="center-node">
+            MINHAS<br>METAS
+        </div>
+
+        <div class="branch right">
+            <div class="main-goal">FORMATURA</div>
+            <div class="sub-goals">
+                <div class="sub-item">ESTUDAR</div>
+                <div class="sub-item">FOCAR</div>
+            </div>
+        </div>
+
+        <div class="branch bottom">
+            <div class="main-goal" style="border-color: var(--accent); color: var(--accent);">FAMÍLIA</div>
+            <div class="sub-goals" style="flex-direction: row;">
+                <div class="sub-item">RESPONSABILIDADE</div>
+                <div class="sub-item">FOCO</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
